@@ -1,0 +1,36 @@
+{
+  "generated_utc": "2026-12-30T10:25:19Z",
+  "checkpoint": "data/runs/ckpt_arunet_seed1.pt",
+  "model": "arunet",
+  "seed": 1,
+  "member_subset_requested": 5,
+  "provenance_warnings": [
+    "split ops: gsmap_mode=['synthetic'] -- synthetic targets; quarantine from final thesis claims",
+    "member-count mismatch: reforecast training used 5 members; operational cubes here expose the counts listed per split. True 5-of-31 subsampling requires member-level arrays (summary-only cubes cannot be decomposed): python -m src.extract.extract_gefsv12_bulk --config config.yaml --splits ops --resume   (then rebuild cubes with build_storm_cubes --keep-member-arrays when implemented)"
+  ],
+  "splits": {
+    "ops": {
+      "n_storms": 1,
+      "member_counts_observed": [
+        4
+      ],
+      "gsmap_modes": [
+        "synthetic"
+      ],
+      "metrics": {
+        "full": {
+          "n": 546620,
+          "mse": 56.83199,
+          "bias": -2.37383,
+          "fss": 0.99762
+        },
+        "wet": {
+          "n": 327972,
+          "mse": 90.10815,
+          "bias": -2.85915,
+          "fss": 0.99632
+        }
+      }
+    }
+  }
+}

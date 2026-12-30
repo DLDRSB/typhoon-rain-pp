@@ -123,12 +123,12 @@
     "180-0 mb above ground"
   ],
   "n_expected": 400,
-  "n_ok": 400,
-  "bytes_read": 327675521,
-  "status": "complete",
-  "updated_utc": "2026-12-30T09:02:22Z",
-  "runtime_s": 134.4,
-  "raw_purged": true,
-  "completed_count": 400,
-  "completed_sha1": "d0062dc63331"
+  "n_ok": 397,
+  "bytes_read": 78759944,
+  "status": "partial",
+  "updated_utc": "2026-12-30T10:18:55Z",
+  "runtime_s": 687.4,
+  "completed_count": 397,
+  "completed_sha1": "3a1e47017718",
+  "raw_purged": true
 }

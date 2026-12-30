@@ -4,6 +4,15 @@ pytest>=7
 pyyaml>=6          # config parsing (falls back to src/common mini-parser if absent)
 herbie-data>=2024  # GEFSv12 inventory probing via Herbie.inventory() (idx files only)
 pandas             # herbie dependency; also normalizes Herbie inventory frames
+zarr>=3            # published storm cubes (float16 + zstd)
+eccodes>=2.35      # GRIB2 decode of byte-range messages (binaries bundled)
+netcdf4            # static terrain .nc
+xarray
+scipy              # terrain filters + FSS smoothing
+
+# Week 5 training (Kaggle dual-T4 images ship torch; CPU wheel for local runs):
+# torch --index-url https://download.pytorch.org/whl/cpu
+lightgbm>=4        # tabular baseline (sklearn-compatible API)
 
 # Optional experiment-tracking providers (never required; env-gated):
 # wandb

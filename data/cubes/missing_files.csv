@@ -1,1 +1,4 @@
 storm_sid,storm_name,dataset,requested,reason,detected_utc
+2021046N06142,DUJUAN,gefs_ops,https://noaa-gefs-pds.s3.amazonaws.com/gefs.20210220/00/atmos/pgrb2ap5/gep01.t00z.pgrb2a.0p50.f066@12759617+262064,read/decode failed: URLError: <urlopen error [Errno 11001] getaddrinfo failed>,2026-12-30T10:11:22Z
+2021046N06142,DUJUAN,gefs_ops,https://noaa-gefs-pds.s3.amazonaws.com/gefs.20210220/00/atmos/pgrb2ap5/gep01.t00z.pgrb2a.0p50.f054@11466845+238903,read/decode failed: RemoteDisconnected: Remote end closed connection without response,2026-12-30T10:14:13Z
+2021046N06142,DUJUAN,gefs_ops,https://noaa-gefs-pds.s3.amazonaws.com/gefs.20210220/00/atmos/pgrb2ap5/gep02.t00z.pgrb2a.0p50.f108@12936737+259051,read/decode failed: URLError: <urlopen error _ssl.c:983: The handshake operation timed out>,2026-12-30T10:18:01Z

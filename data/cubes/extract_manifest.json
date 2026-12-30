@@ -1,42 +1,25 @@
 {
-  "generated_utc": "2026-12-30T08:49:01Z",
+  "generated_utc": "2026-12-30T10:03:17Z",
   "storms": [
-    {
-      "sid": "2017364N07138",
-      "name": "BOLAVEN",
-      "split": "test",
-      "era": "reforecast",
-      "init": "2018-01-02",
-      "status": "complete",
-      "n_ok": 400,
-      "n_expected": 400,
-      "runtime_s": 449.2
-    },
     {
       "sid": "2021046N06142",
       "name": "DUJUAN",
       "split": "ops",
       "era": "ops",
       "init": "2021-02-20",
-      "status": "complete",
-      "n_ok": 400,
+      "status": "partial",
+      "n_ok": 397,
       "n_expected": 400,
-      "runtime_s": 134.4
+      "runtime_s": 687.4
     }
   ],
-  "bytes_read": 327675521,
-  "missing_new": 0,
+  "bytes_read": 78759944,
+  "missing_new": 3,
   "workers": 8,
   "batch_size": 25,
   "min_free_gb": 20.0,
   "scratch_dir": "C:\\project\\typhoon-rain-pp\\data\\cubes\\_scratch",
   "reconciliation": {
-    "test": {
-      "splits_summary_n_storms": 37,
-      "csv_distinct_sids": 37,
-      "match": true,
-      "note": "Week 1 report said 404 total; the summary undercounted all-UNKNOWN-wind storms -- corrected total is 416 (252 train / 39 val / 37 test / 88 ops)."
-    },
     "ops": {
       "splits_summary_n_storms": 88,
       "csv_distinct_sids": 88,
@@ -44,5 +27,5 @@
       "note": "Week 1 report said 404 total; the summary undercounted all-UNKNOWN-wind storms -- corrected total is 416 (252 train / 39 val / 37 test / 88 ops)."
     }
   },
-  "peak_free_gb_after": 215.6
+  "peak_free_gb_after": 214.4
 }

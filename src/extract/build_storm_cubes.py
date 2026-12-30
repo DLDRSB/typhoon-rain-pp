@@ -228,6 +228,7 @@ def build_cube(storm_state: dict, work_dir: Path, cfg: dict, terrain: dict,
     rel = storm_relative_channels(centers_lat, centers_lon, canon_lats, canon_lons,
                                   terrain["dist_coast_km"], landfall_dist_km)
     channels.update(rel)
+    channels["gefs_leads_h"] = np.asarray(leads, dtype=np.int16)
 
     # GSMaP windows (synthetic fixture unless real granules staged)
     gsmap = synthetic_gsmap(storm_state, dom_lats, dom_lons, lead_max_h=132)
