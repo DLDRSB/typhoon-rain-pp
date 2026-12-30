@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-30T08:57:45Z",
+  "generated_utc": "2026-12-30T09:24:28Z",
   "earth_engine": {
     "status": "SYNTHETIC_FALLBACK",
     "detail": "earthengine-api not importable: ModuleNotFoundError(\"No module named 'ee'\")",
@@ -31,22 +31,16 @@
     "min_free_gb": 20.0,
     "floor_ok": true
   },
-  "zstd_benchmark": {
-    "level_3": {
-      "uncompressed_mb": 1.09,
-      "compressed_mb": 1.034,
-      "ratio": 1.06,
-      "encode_s": 0.062,
-      "decode_s": 0.1003,
-      "decode_mb_s": 10.9
-    },
-    "level_5": {
-      "uncompressed_mb": 1.09,
-      "compressed_mb": 1.034,
-      "ratio": 1.06,
-      "encode_s": 0.043,
-      "decode_s": 0.0677,
-      "decode_mb_s": 16.2
-    }
+  "member_sanity": {
+    "ok": true,
+    "reforecast": [
+      "c00",
+      "p01",
+      "p02",
+      "p03",
+      "p04"
+    ],
+    "ops_n": 31,
+    "note": "bulk runs must use 5-member reforecasts and 31-member ops; bounded batches may cap via --max-members (documented)"
   }
 }

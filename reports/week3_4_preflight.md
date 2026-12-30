@@ -1,6 +1,6 @@
 # Weeks 3-4 Preflight & Auth Gate
 
-Generated: 2026-12-30T08:57:45Z
+Generated: 2026-12-30T09:24:28Z
 
 ## Earth Engine (Copernicus DEM GLO-30)
 
@@ -27,11 +27,4 @@ Generated: 2026-12-30T08:57:45Z
 ## Disk headroom
 
 - {"scratch": "C:\\project\\typhoon-rain-pp\\data\\cubes\\_scratch", "free_gb": 215.6, "min_free_gb": 20.0, "floor_ok": true}
-
-## zstd benchmark (sample 20x181x151 float16 cube)
-
-| level | compressed | ratio | decode |
-|---|---|---|---|
-| 3 | 1.034 MB | 1.06x | 10.9 MB/s |
-| 5 | 1.034 MB | 1.06x | 16.2 MB/s |
 

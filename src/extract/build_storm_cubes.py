@@ -265,15 +265,23 @@ def build_cube(storm_state: dict, work_dir: Path, cfg: dict, terrain: dict,
     return out, meta, qa
 
 
-def save_cube_zarr(stem: Path, arrays: dict) -> Path:
+def save_cube_zarr(stem: Path, arrays: dict, zstd_level: int = 5) -> Path:
+    """Write the published cube (float16, zstd at the configured level).
+
+    Level default aligns config.yaml extract.compressor_level with the
+    Week 3-4 benchmark (level 5: 1.06x ratio, 16.2 MB/s decode on the noise
+    sample; smooth real fields reach ~1.4x).
+    """
     import zarr
+    from zarr.codecs import ZstdCodec
 
     path = stem.with_suffix(".zarr")
     z = zarr.open_group(str(path), mode="w")
     for name, arr in arrays.items():
         chunks = tuple(min(s, 8) if i < 2 else s for i, s in enumerate(arr.shape))
         try:
-            z.create_array(name, data=arr, chunks=chunks, overwrite=True)
+            z.create_array(name, data=arr, chunks=chunks, overwrite=True,
+                           compressors=[ZstdCodec(level=zstd_level)])
         except TypeError:
             a = z.create_array(name, shape=arr.shape, dtype=arr.dtype, chunks=chunks, overwrite=True)
             a[:] = arr
@@ -319,6 +327,7 @@ def main(argv=None) -> int:
     dem_path = Path(args.dem_path) if args.dem_path else ROOT / "data/static/dem_0p1deg_ph.nc"
     gsmap_mode = args.gsmap_mode or "synthetic"
     landfall_km = float(ex_cfg.get("landfall_dist_km", 50.0))
+    zstd_level = int(ex_cfg.get("compressor_level", 5))
     canon_lats, canon_lons = domain_grid(cfg, float(ex_cfg.get("canonical_grid_step_deg", 0.1)))
     terrain = load_terrain(dem_path)
 
@@ -371,7 +380,7 @@ def main(argv=None) -> int:
         cube, meta, qa = build_cube(state, work_dir, cfg, terrain, canon_lats, canon_lons,
                                     gsmap_mode, landfall_km)
         out_dir = out_root / split
-        path = save_cube_zarr(out_dir / f"cube_{state['sid']}", cube)
+        path = save_cube_zarr(out_dir / f"cube_{state['sid']}", cube, zstd_level=zstd_level)
         meta["cube_path"] = str(path)
         meta["cube_format"] = "zarr"
         # hash the full cube deterministically (sorted relative paths + bytes)

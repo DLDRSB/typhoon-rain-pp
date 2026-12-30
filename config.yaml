@@ -125,3 +125,7 @@ extract:
   canonical_grid_step_deg: 0.1   # terrain/GSMaP grid; GEFS channels are
                                  # nearest-neighbour regridded onto it
   landfall_dist_km: 50.0         # centre-to-land distance for landfall_flag
+  # zstd level for published cubes. Week 3-4 benchmark (noise sample):
+  # level 3 -> 1.06x ratio, 10.9 MB/s decode; level 5 -> 1.06x ratio,
+  # 16.2 MB/s decode (real smooth fields reach ~1.4x at level 3).
+  compressor_level: 5

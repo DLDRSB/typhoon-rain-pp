@@ -21,7 +21,9 @@ from pathlib import Path
 import numpy as np
 
 from src.common.config import DEFAULT_CONFIG_PATH, ROOT, load_config, utc_now_iso
-from src.extract.gefs_io import REF_BUCKET, check_disk_floor, free_gb, http_get
+from src.extract.gefs_io import (
+    REF_BUCKET, check_disk_floor, free_gb, http_get, member_list,
+)
 
 EE_DATASET = "COPERNICUS/DEM/GLO30_2024_1"
 
@@ -68,6 +70,19 @@ def check_s3() -> dict:
         return {"status": "REACHABLE", "detail": f"listing status {status}", "unblock": []}
     except Exception as exc:
         return {"status": "BLOCKED", "detail": f"{type(exc).__name__}: {exc}", "unblock": []}
+
+
+def member_sanity() -> dict:
+    """One-storm/member-count sanity before scaling bulk runs: the member
+    lists driving extraction must be exactly 5 reforecast / 31 ops members
+    (unless a bounded batch deliberately caps with --max-members)."""
+    ref = member_list("reforecast", 5)
+    ops = member_list("ops", 31)
+    ok = (ref == ["c00", "p01", "p02", "p03", "p04"]
+          and len(ops) == 31 and ops[0] == "gec00" and ops[-1] == "gep30")
+    return {"ok": ok, "reforecast": ref, "ops_n": len(ops),
+            "note": ("bulk runs must use 5-member reforecasts and 31-member ops; "
+                     "bounded batches may cap via --max-members (documented)")}
 
 
 def benchmark_zstd(shape=(20, 181, 151), levels=(3, 5), seed: int = 7) -> dict:
@@ -134,6 +149,7 @@ def main(argv=None) -> int:
         "gsmap": check_gsmap(ROOT / "data/raw/gsmap/v8"),
         "noaa_s3": check_s3(),
         "disk": {},
+        "member_sanity": member_sanity(),
     }
     try:
         results["disk"] = {
