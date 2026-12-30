@@ -213,7 +213,12 @@ def extract_storm(storm: dict, cfg: dict, ex_cfg: dict, out_root: Path,
         "bytes_read": prior_bytes + reader.bytes_read,
         "status": status, "updated_utc": utc_now_iso(),
         "runtime_s": round(time.time() - t0, 1),
-        "completed": sorted(completed_now),
+        # compact resume record: count + fingerprint only (the verbose
+        # per-message triple list lives implicitly in raw.npz finiteness and
+        # must never bloat git -- Weeks 3-4 audit)
+        "completed_count": n_done,
+        "completed_sha1": hashlib.sha1(
+            json.dumps(sorted(completed_now)).encode()).hexdigest()[:12],
     }
     state_path.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
     return state
