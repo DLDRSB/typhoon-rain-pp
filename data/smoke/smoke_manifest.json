@@ -1,0 +1,34 @@
+{
+  "generated_utc": "2026-12-30T07:29:12Z",
+  "storms": [
+    {
+      "sid": "2013306N07162",
+      "name": "HAIYAN",
+      "season": 2013,
+      "cube": "C:\\project\\typhoon-rain-pp\\data\\smoke\\cube_2013306N07162.zarr",
+      "format": "zarr",
+      "meta": "C:\\project\\typhoon-rain-pp\\data\\smoke\\cube_2013306N07162_meta.json"
+    },
+    {
+      "sid": "2019314N14136",
+      "name": "KALMAEGI",
+      "season": 2019,
+      "cube": "C:\\project\\typhoon-rain-pp\\data\\smoke\\cube_2019314N14136.zarr",
+      "format": "zarr",
+      "meta": "C:\\project\\typhoon-rain-pp\\data\\smoke\\cube_2019314N14136_meta.json"
+    },
+    {
+      "sid": "2021102N06144",
+      "name": "SURIGAE",
+      "season": 2021,
+      "cube": "C:\\project\\typhoon-rain-pp\\data\\smoke\\cube_2021102N06144.zarr",
+      "format": "zarr",
+      "meta": "C:\\project\\typhoon-rain-pp\\data\\smoke\\cube_2021102N06144_meta.json"
+    }
+  ],
+  "bytes_read": 143812479,
+  "range_reads": 300,
+  "missing_count": 0,
+  "terrain": "C:\\project\\typhoon-rain-pp\\data\\static\\dem_0p1deg_ph.nc",
+  "runtime_s": 876.2
+}

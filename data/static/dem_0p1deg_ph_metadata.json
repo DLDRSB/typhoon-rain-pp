@@ -1,0 +1,30 @@
+{
+  "generated_utc": "2026-12-30T06:45:37Z",
+  "ee_dataset": "COPERNICUS/DEM/GLO30_2024_1",
+  "aggregate_step_deg": 0.1,
+  "domain": {
+    "lat_min": 4.0,
+    "lat_max": 22.0,
+    "lon_min": 115.0,
+    "lon_max": 130.0,
+    "anchor_filter": null
+  },
+  "grid_shape": [
+    181,
+    151
+  ],
+  "units": {
+    "elevation": "m",
+    "slope": "deg",
+    "aspect": "deg (0=N, clockwise)",
+    "roughness_std": "m",
+    "dist_coast_km": "km",
+    "land_mask": "0/1"
+  },
+  "notes": [
+    "EE blocked: earthengine-api not importable (ModuleNotFoundError(\"No module named 'ee'\")); install with `pip install earthengine-api` and run `earthengine authenticate` (and `ee.Initialize(project=<id>)`)",
+    "SYNTHETIC FIXTURE: archipelago-like deterministic terrain, NOT real Copernicus DEM. For real data: pip install earthengine-api && earthengine authenticate && python -m src.terrain.build_dem_grid --mode ee"
+  ],
+  "mode": "synthetic",
+  "out_nc": "C:\\project\\typhoon-rain-pp\\data\\static\\dem_0p1deg_ph.nc"
+}

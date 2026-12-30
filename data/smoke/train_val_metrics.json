@@ -1,0 +1,43 @@
+{
+  "generated_utc": "2026-12-30T07:44:52Z",
+  "epochs": 2,
+  "cubes": [
+    "C:\\project\\typhoon-rain-pp\\data\\smoke\\cube_2013306N07162.zarr",
+    "C:\\project\\typhoon-rain-pp\\data\\smoke\\cube_2019314N14136.zarr",
+    "C:\\project\\typhoon-rain-pp\\data\\smoke\\cube_2021102N06144.zarr"
+  ],
+  "n_features": 9,
+  "feature_names": [
+    "ens_mean_u10",
+    "ens_mean_v10",
+    "ens_mean_tmp2m",
+    "ens_mean_cape",
+    "ens_mean_apcp",
+    "ens_std_apcp",
+    "ens_p90_apcp",
+    "elev_m",
+    "dist_coast_km"
+  ],
+  "n_dropped_nonfinite": 0,
+  "dtype": "float32",
+  "finite_inputs": true,
+  "train_loss": [
+    690.84184,
+    678.17503
+  ],
+  "val_loss": [
+    422.4249,
+    402.58948
+  ],
+  "steps": 6,
+  "n_train": 20358,
+  "n_val": 70119,
+  "baseline_val_mse": 407.02972,
+  "weights_finite": true,
+  "tracking_provider": "none",
+  "tracking_reason": "tracking disabled (provider=none)",
+  "teardown": {
+    "temp_dirs_clean": true,
+    "tracking_run_finished": true
+  }
+}

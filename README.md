@@ -74,6 +74,35 @@ Use the conda interpreter if `python` is not on PATH
   offline mode, MLflow to a local `mlruns/` store. Missing packages or
   credentials degrade to a no-op run — never an error.
 
+## Week 2 — 3-storm end-to-end smoke test
+
+```bash
+# static terrain (Earth Engine when authed; synthetic fixture otherwise)
+python -m src.terrain.build_dem_grid --config config.yaml --mode auto
+
+# 3-storm smoke cubes (byte-range GEFSv12 + GSMaP windows -> data/smoke/)
+python -m src.smoke.run_3storm_smoke --config config.yaml            # real
+python -m src.smoke.run_3storm_smoke --config config.yaml --dry-run  # plan only
+
+# minimal train/val pass over the cubes (NumPy MLP + tracking wrapper)
+python -m src.smoke.train_val_smoke --config config.yaml --epochs 2
+```
+
+Design notes:
+- **No Herbie dependency** — the assembler talks to the NOAA buckets directly
+  (idx parse → HTTP byte-range → `eccodes` decode → crop). Per-message temp
+  files are deleted immediately after decode; nothing global persists.
+- **Grid confirmation (wgrib2-equivalent)**: single-message GRIB reads show the
+  reforecast grid is **0.25° (1440×721)** — not the 0.5° commonly documented —
+  while the operational `pgrb2ap5` product is 0.5°. Logged per storm in
+  `data/smoke/smoke_manifest.json` and `reports/week2_smoke_report.md`.
+- **CAPE normalization**: reforecast `CAPE:surface` vs operational
+  `CAPE:180-0 mb above ground` are mapped explicitly
+  (`src/smoke/run_3storm_smoke.py::CAPE_NORMALIZATION`).
+- **Windows proxy pitfall**: per-call proxy auto-detection adds ~45 s to the
+  first byte of every S3 request; the smoke module builds one direct opener
+  (set `TYPHOON_S3_USE_PROXY=1` on proxy-requiring networks).
+
 ## Verification status (2026-12-30)
 
 ### Verified locally (this machine, network available)

@@ -416,7 +416,13 @@ def read_split_csv(path: Path) -> list[dict]:
             rows.append({
                 "sid": r["sid"],
                 "season": int(r["season"]),
+                "storm_name": r["storm_name"],
                 "iso_time": r["iso_time"],
+                "lat": float(r["lat"]) if r["lat"] else None,
+                "lon": float(r["lon"]) if r["lon"] else None,
+                "usa_wind_1min_kt": float(r["usa_wind_1min_kt"]) if r["usa_wind_1min_kt"] else None,
+                "wind_10min_kmh_capped": (float(r["wind_10min_kmh_capped"])
+                                          if r["wind_10min_kmh_capped"] else None),
                 "pagasa_category": r["pagasa_category"],
                 "in_bbox": r["in_bbox"] == "true",
             })

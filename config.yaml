@@ -39,6 +39,12 @@ forecast:
   reforecast_members: 5
   ops_members: 31
   s3_retrospective: "s3://noaa-gefs-retrospective/"
+  # Grid resolution, confirmed 2026-12-30 by direct eccodes reads of single
+  # GRIB2 messages (Week 2 smoke test; wgrib2-equivalent):
+  #  - reforecast (noaa-gefs-retrospective, Days:1-10 files): 0.25 deg (1440x721)
+  #  - operational (noaa-gefs-pds, pgrb2ap5): 0.5 deg (filenames carry 0p50)
+  reforecast_grid_deg: 0.25
+  ops_grid_deg: 0.5
 
 ibtracs:
   version: "v04r01"
@@ -82,3 +88,29 @@ tracking:
   # Offline-first: never require API keys in CI or local dry-runs.
   offline: true
   env_gate: "TYPHOON_TRACKING_ENABLED"
+
+# --- Week 2 (3-storm end-to-end smoke test) ---------------------------------
+
+terrain:
+  # Copernicus DEM GLO-30 via Google Earth Engine. Real fetch needs
+  # `pip install earthengine-api` + `earthengine authenticate`; the synthetic
+  # fixture mode keeps tests and CI offline.
+  ee_dataset: "COPERNICUS/DEM/GLO30_2024_1"
+  aggregate_step_deg: 0.1
+  out_nc: "data/static/dem_0p1deg_ph.nc"
+  mode: "auto"  # auto (try EE, fall back to synthetic) | ee | synthetic
+
+smoke:
+  # Week 2 smoke test is a *minimal* end-to-end pass, not bulk ingestion:
+  # it subsamples members and leads; Week 3+ widens these.
+  n_members: 2
+  lead_step_hours: 12
+  lead_days_max: 5
+  variables:
+    - u10
+    - v10
+    - tmp2m
+    - cape
+    - apcp
+  gsmap_mode: "synthetic"  # real GSMaP v8 needs JAX G-Portal auth (documented)
+  out_dir: "data/smoke"

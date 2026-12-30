@@ -13,5 +13,6 @@ data/raw/ibtracs/*
 data/raw/gsmap/
 data/interim/
 data/processed/
+data/smoke/_tmp/
 
 # Generated report artifacts (json/md) ARE kept under version control.

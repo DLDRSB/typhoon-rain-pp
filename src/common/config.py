@@ -46,9 +46,12 @@ def _parse_scalar(text: str):
 
 
 def _strip_inline_comment(value: str) -> str:
-    """Remove a trailing ' # comment' from an unquoted scalar value."""
+    """Remove a trailing ' # comment'. Quoted values end at their closing
+    quote (this config's quoted scalars never contain quote characters)."""
     if value.startswith('"') or value.startswith("'"):
-        return value
+        q = value[0]
+        end = value.find(q, 1)
+        return value[:end + 1] if end != -1 else value
     idx = value.find(" #")
     return value[:idx].rstrip() if idx != -1 else value
 
