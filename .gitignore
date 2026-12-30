@@ -15,4 +15,12 @@ data/interim/
 data/processed/
 data/smoke/_tmp/
 
+# Weeks 3-4: bulk cubes are externalized (HF/Kaggle/Zenodo); only manifests,
+# inventories, checksums, QA and the missing-file log stay in git.
+data/cubes/**
+!data/cubes/**/
+!data/cubes/**/*.json
+!data/cubes/**/*.csv
+!data/cubes/**/*.md
+
 # Generated report artifacts (json/md) ARE kept under version control.

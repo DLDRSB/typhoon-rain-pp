@@ -103,6 +103,30 @@ Design notes:
   first byte of every S3 request; the smoke module builds one direct opener
   (set `TYPHOON_S3_USE_PROXY=1` on proxy-requiring networks).
 
+## Weeks 3–4 — bulk extraction, alignment & publishing (disk-bounded)
+
+```bash
+# 0. preflight: auth gate, S3 reachability, zstd benchmark, disk floor
+python -m src.extract.preflight_check --config config.yaml --benchmark-zstd
+
+# 1. bulk GEFSv12 extraction (resumable, batched, disk-floor guarded)
+python -m src.extract.extract_gefsv12_bulk --config config.yaml --dry-run
+python -m src.extract.extract_gefsv12_bulk --config config.yaml --splits test,ops \
+    --batch-size 25 --workers 8 --resume
+
+# 2. canonical 0.1-deg storm cubes (regrid + terrain + storm-relative + GSMaP)
+python -m src.extract.build_storm_cubes --config config.yaml --purge-raw
+
+# 3. dataset card, CITATION.cff / zenodo.json, upload commands
+python -m src.extract.publish_manifest --config config.yaml --dry-run
+```
+
+Storage rules: peak scratch stays far below 100 GB (per-message temp GRIB is
+deleted inside each worker; transient `raw.npz` is purged after Zarr readback +
+SHA-256 verification; `--min-free-gb` fails fast between batches). Git carries
+only code/config/manifests/inventories/QA — Zarr/NC/NPZ are externalized via
+the generated HF/Kaggle/Zenodo manifests.
+
 ## Verification status (2026-12-30)
 
 ### Verified locally (this machine, network available)

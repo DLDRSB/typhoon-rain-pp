@@ -1,0 +1,22 @@
+{
+  "generated_utc": "2026-12-30T09:12:27Z",
+  "repo": "https://github.com/DLDRSB/typhoon-rain-pp",
+  "n_storms": 2,
+  "total_bytes_on_disk": 12535666,
+  "splits": {
+    "ops": {
+      "n": 1,
+      "bytes_on_disk": 4644397,
+      "sha256s": {
+        "2021046N06142": "08d8dfe77202f50105287a04b1099246ea8d8e39f3b1bee964e64a50a4c165e2"
+      }
+    },
+    "test": {
+      "n": 1,
+      "bytes_on_disk": 7891269,
+      "sha256s": {
+        "2017364N07138": "edd4230963a6873e4985ad9c863ca3752a007b6776fc859a0589d44dfe59b4aa"
+      }
+    }
+  }
+}

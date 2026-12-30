@@ -1,0 +1,2 @@
+sid,name,era,cube,sha256,bytes_on_disk,n_arrays,n_missing_messages,gsmap_mode
+2021046N06142,DUJUAN,ops,data\cubes\ops\cube_2021046N06142.zarr,08d8dfe77202f50105287a04b1099246ea8d8e39f3b1bee964e64a50a4c165e2,4644397,39,0,synthetic

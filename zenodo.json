@@ -1,0 +1,19 @@
+{
+  "title": "zero-wrf-typhoon-rain: Zero-WRF typhoon rainfall storm cubes",
+  "creators": [
+    {
+      "name": "DLDRSB"
+    }
+  ],
+  "description": "Bulk GEFSv12 + GSMaP v8 + Copernicus DEM storm cubes on a canonical 0.1-degree Philippine grid; float16 Zarr, zstd.",
+  "upload_type": "dataset",
+  "access_right": "open",
+  "license": "CC-BY-4.0",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/DLDRSB/typhoon-rain-pp",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}

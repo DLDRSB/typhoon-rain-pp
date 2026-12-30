@@ -1,0 +1,2 @@
+sid,name,era,cube,sha256,bytes_on_disk,n_arrays,n_missing_messages,gsmap_mode
+2017364N07138,BOLAVEN,reforecast,C:\project\typhoon-rain-pp\data\cubes\test\cube_2017364N07138.zarr,edd4230963a6873e4985ad9c863ca3752a007b6776fc859a0589d44dfe59b4aa,7891269,39,0,synthetic

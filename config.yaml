@@ -114,3 +114,14 @@ smoke:
     - apcp
   gsmap_mode: "synthetic"  # real GSMaP v8 needs JAX G-Portal auth (documented)
   out_dir: "data/smoke"
+
+extract:
+  # Weeks 3-4 bulk extraction. Cubes land in out_root; heavy Zarr/GRIB are
+  # gitignored -- manifests, inventories, checksums, and QA stay in git.
+  lead_step_hours: 6
+  lead_days_max: 5
+  workers: 8
+  out_root: "data/cubes"
+  canonical_grid_step_deg: 0.1   # terrain/GSMaP grid; GEFS channels are
+                                 # nearest-neighbour regridded onto it
+  landfall_dist_km: 50.0         # centre-to-land distance for landfall_flag

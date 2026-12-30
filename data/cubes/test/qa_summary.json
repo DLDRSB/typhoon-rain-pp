@@ -1,0 +1,9 @@
+{
+  "generated_utc": "2026-12-30T09:12:22Z",
+  "n_storms": 1,
+  "total_arrays": 39,
+  "total_bytes_on_disk": 7891269,
+  "worst_nan_rate": 0.8,
+  "total_missing_messages": 0,
+  "gsmap_mode": "synthetic"
+}

@@ -1,0 +1,52 @@
+{
+  "generated_utc": "2026-12-30T08:57:45Z",
+  "earth_engine": {
+    "status": "SYNTHETIC_FALLBACK",
+    "detail": "earthengine-api not importable: ModuleNotFoundError(\"No module named 'ee'\")",
+    "unblock": [
+      "pip install earthengine-api",
+      "earthengine authenticate",
+      "python -m src.terrain.build_dem_grid --config config.yaml --mode ee"
+    ],
+    "note": "DEM remains SYNTHETIC (mode from dem_0p1deg_ph_metadata.json) until EE auth; bulk cubes must not be treated as real-terrain products."
+  },
+  "gsmap": {
+    "status": "SYNTHETIC_FALLBACK",
+    "detail": "no granules under C:\\project\\typhoon-rain-pp\\data\\raw\\gsmap\\v8; auth env: False",
+    "unblock": [
+      "register at https://www.gportal.jp/ (GSMaP v8, hourly GPV)",
+      "stage files as data/raw/gsmap/v8/gsmap_gpv.YYYYMMDD.HHMM.v8.dat.gz",
+      "python -m src.inventory.verify_gsmap --config config.yaml --manifest-or-dir data/raw/gsmap/v8/"
+    ],
+    "note": "GSMaP windows in cubes are the deterministic synthetic fixture."
+  },
+  "noaa_s3": {
+    "status": "REACHABLE",
+    "detail": "listing status 200",
+    "unblock": []
+  },
+  "disk": {
+    "scratch": "C:\\project\\typhoon-rain-pp\\data\\cubes\\_scratch",
+    "free_gb": 215.6,
+    "min_free_gb": 20.0,
+    "floor_ok": true
+  },
+  "zstd_benchmark": {
+    "level_3": {
+      "uncompressed_mb": 1.09,
+      "compressed_mb": 1.034,
+      "ratio": 1.06,
+      "encode_s": 0.062,
+      "decode_s": 0.1003,
+      "decode_mb_s": 10.9
+    },
+    "level_5": {
+      "uncompressed_mb": 1.09,
+      "compressed_mb": 1.034,
+      "ratio": 1.06,
+      "encode_s": 0.043,
+      "decode_s": 0.0677,
+      "decode_mb_s": 16.2
+    }
+  }
+}

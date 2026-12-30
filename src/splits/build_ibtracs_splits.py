@@ -301,10 +301,11 @@ def build_summary(split_rows: dict, unassigned: list[dict], dropped_domain: list
         rows = split_rows.get(split, [])
         bbox_rows = [r for r in rows if r["in_bbox"]]
         point_hist = Counter(r["pagasa_category"] for r in bbox_rows)
-        storm_max: dict[str, str] = {}
+        # every storm counts, even all-UNKNOWN-wind ones (Week 3-4 audit fix:
+        # the old loop skipped sids whose rows never outranked UNKNOWN)
+        storm_max: dict[str, str] = {r["sid"]: "UNKNOWN" for r in rows}
         for r in rows:
-            cur = storm_max.get(r["sid"], "UNKNOWN")
-            if _CAT_RANK.get(r["pagasa_category"], -1) > _CAT_RANK.get(cur, -1):
+            if _CAT_RANK.get(r["pagasa_category"], -1) > _CAT_RANK.get(storm_max[r["sid"]], -1):
                 storm_max[r["sid"]] = r["pagasa_category"]
         storm_hist = Counter(storm_max.values())
         splits[split] = {

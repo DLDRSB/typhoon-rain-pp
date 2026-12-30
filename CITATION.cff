@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use these storm cubes, please cite the repository."
+title: "zero-wrf-typhoon-rain: Zero-WRF typhoon rainfall storm cubes (GEFSv12 + GSMaP v8 + Copernicus DEM)"
+authors:
+  - family-names: DLDRSB
+    website: https://github.com/DLDRSB
+version: 0.1.0
+date-released: 2026-12-30
+license: CC-BY-4.0
+repository-code: "https://github.com/DLDRSB/typhoon-rain-pp"

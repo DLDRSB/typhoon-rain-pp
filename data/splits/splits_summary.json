@@ -1,5 +1,5 @@
 {
-  "generated_utc": "2026-12-30T05:34:46Z",
+  "generated_utc": "2026-12-30T08:41:18Z",
   "anchor_filter": null,
   "domain": {
     "lat_min": 4.0,
@@ -19245,7 +19245,7 @@
         2000,
         2015
       ],
-      "n_storms": 243,
+      "n_storms": 252,
       "n_points": 16506,
       "n_points_in_bbox": 5985,
       "pagasa_point_histogram_in_bbox": {
@@ -19261,7 +19261,8 @@
         "STY": 71,
         "TD": 50,
         "TS": 40,
-        "TY": 50
+        "TY": 50,
+        "UNKNOWN": 9
       }
     },
     "val": {
@@ -19293,7 +19294,7 @@
         2018,
         2019
       ],
-      "n_storms": 36,
+      "n_storms": 37,
       "n_points": 2779,
       "n_points_in_bbox": 745,
       "pagasa_point_histogram_in_bbox": {
@@ -19309,7 +19310,8 @@
         "STY": 9,
         "TD": 8,
         "TS": 7,
-        "TY": 5
+        "TY": 5,
+        "UNKNOWN": 1
       }
     },
     "ops": {
@@ -19317,7 +19319,7 @@
         2021,
         2026
       ],
-      "n_storms": 86,
+      "n_storms": 88,
       "n_points": 5805,
       "n_points_in_bbox": 1896,
       "pagasa_point_histogram_in_bbox": {
@@ -19333,7 +19335,8 @@
         "STY": 26,
         "TD": 18,
         "TS": 16,
-        "TY": 16
+        "TY": 16,
+        "UNKNOWN": 2
       }
     }
   },
