@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.env
+mlruns/
+wandb/
+
+# Raw data is local-only; manifests/checksums stay in git for reproducibility.
+data/raw/ibtracs/*
+!data/raw/ibtracs/manifest.json
+!data/raw/ibtracs/checksums.txt
+data/raw/gsmap/
+data/interim/
+data/processed/
+
+# Generated report artifacts (json/md) ARE kept under version control.

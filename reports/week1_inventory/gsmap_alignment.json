@@ -1,0 +1,127 @@
+{
+  "generated_utc": "2026-12-30T05:50:05Z",
+  "mode": "synthetic",
+  "synthetic_day": "2018-09-13",
+  "timestamps": {
+    "status": "AMBIGUOUS",
+    "n_files": 24,
+    "n_parsed": 24,
+    "unparseable_names": [],
+    "off_hour_timestamps": [
+      "2018-09-13T05:30:00+00:00"
+    ],
+    "duplicates": [],
+    "gaps": [
+      "2018-09-13T05:00:00+00:00"
+    ],
+    "first": "2018-09-13T00:00:00+00:00",
+    "last": "2018-09-13T23:00:00+00:00",
+    "convention": "hourly, on the hour, UTC; naming gsmap_gpv.<YYYYMMDD>.<HHMM>.v8[.dat].gz"
+  },
+  "aggregation": [
+    {
+      "window": "00:00 +3h",
+      "strict (max_missing=0)": {
+        "rain_mm_total": 9.9,
+        "missing_hours": 0,
+        "nan_pixels": false,
+        "status": "ok"
+      },
+      "tolerant (max_missing=1)": {
+        "rain_mm_total": 9.9,
+        "missing_hours": 0,
+        "nan_pixels": false,
+        "status": "ok"
+      }
+    },
+    {
+      "window": "03:00 +3h",
+      "strict (max_missing=0)": {
+        "rain_mm_total": null,
+        "missing_hours": 1,
+        "nan_pixels": false,
+        "status": "incomplete->nan"
+      },
+      "tolerant (max_missing=1)": {
+        "rain_mm_total": 15.3,
+        "missing_hours": 1,
+        "nan_pixels": false,
+        "status": "ok"
+      }
+    },
+    {
+      "window": "00:00 +6h",
+      "strict (max_missing=0)": {
+        "rain_mm_total": null,
+        "missing_hours": 1,
+        "nan_pixels": false,
+        "status": "incomplete->nan"
+      },
+      "tolerant (max_missing=1)": {
+        "rain_mm_total": 25.2,
+        "missing_hours": 1,
+        "nan_pixels": false,
+        "status": "ok"
+      }
+    },
+    {
+      "window": "03:00 +6h",
+      "strict (max_missing=0)": {
+        "rain_mm_total": null,
+        "missing_hours": 1,
+        "nan_pixels": false,
+        "status": "incomplete->nan"
+      },
+      "tolerant (max_missing=1)": {
+        "rain_mm_total": 42.9,
+        "missing_hours": 1,
+        "nan_pixels": true,
+        "status": "ok"
+      }
+    }
+  ],
+  "grid": {
+    "status": "FOUND",
+    "grid_step_deg": 0.1,
+    "n_lat": 181,
+    "n_lon": 151,
+    "lat_extent": [
+      4.0,
+      22.0
+    ],
+    "lon_extent": [
+      115.0,
+      130.0
+    ],
+    "crop_rule": "keep 4.0 <= lat <= 22.0 and 115.0 <= lon <= 130.0 (anchor_filter=None: no sub-region)",
+    "detail": "crop edges land exactly on the domain bounds"
+  },
+  "zero_vs_missing_policy": [
+    "file present, pixel value 0.0 -> TRUE ZERO rain (valid; contributes 0 to sums)",
+    "file present, pixel NaN/None -> missing pixel: excluded from the sum; window completeness unaffected",
+    "file absent -> missing granule: with max_missing=0 the whole 3-h/6-h window becomes NaN",
+    "sentinel values (e.g. -999.9 in some GSMaP binary products) are mapped to NaN at ingestion and never counted as rain"
+  ],
+  "flags": [
+    {
+      "flag": "GAP_DETECTED",
+      "detail": "missing granule at 2018-09-13T05:00Z (intentional); strict rule turns any window covering it into NaN"
+    },
+    {
+      "flag": "OFF_HOUR_FILE_REJECTED",
+      "detail": "gsmap_gpv.20180913.0530.v8.dat.gz parses but is not on the hour -> flagged"
+    },
+    {
+      "flag": "TRUE_ZERO_OK",
+      "detail": "02:00Z granule with all-zero values is valid rain-free data, not missing"
+    },
+    {
+      "flag": "NAN_PIXELS_TRACKED",
+      "detail": "07:00Z granule NaN pixels are excluded, never counted as 0 rain"
+    }
+  ],
+  "real_data": {
+    "status": "blocked",
+    "detail": "no real GSMaP v8 granules were supplied (--manifest-or-dir); bulk ingestion is explicitly out of Week 1 scope"
+  }
+}

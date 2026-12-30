@@ -1,0 +1,84 @@
+# ============================================================================
+# Zero-WRF Typhoon Rainfall Post-Processing -- Single Source of Truth
+# Week 1 scaffolding. Every script loads this file; nothing is hardcoded
+# elsewhere. Block-style YAML only (parsable by PyYAML *or* the built-in
+# mini-parser in src/common/config.py).
+# ============================================================================
+
+domain:
+  # Full Philippine domain. anchor_filter is DELIBERATELY null: no Eastern
+  # Visayas (or any other) sub-region anchor is applied anywhere.
+  lat_min: 4.0
+  lat_max: 22.0
+  lon_min: 115.0
+  lon_max: 130.0
+  anchor_filter: null
+
+splits:
+  # Fixed year-blocked splits (commit #1 artifacts). Do not reshuffle.
+  train:
+    start_year: 2000
+    end_year: 2015
+  val:
+    start_year: 2016
+    end_year: 2017
+  test:
+    start_year: 2018
+    end_year: 2019
+  ops:
+    start_year: 2021
+    end_year: 2026
+  # Operational stress-test cycles: 00 UTC only.
+  ops_cycle_utc: 0
+  # GEFSv11 -> GEFSv12 transition: nothing initialized before this date may
+  # appear in the operational split (hard assertion in build_ibtracs_splits).
+  gefs11_cutoff: "2020-09-23"
+
+forecast:
+  lead_days_max: 5
+  reforecast_members: 5
+  ops_members: 31
+  s3_retrospective: "s3://noaa-gefs-retrospective/"
+
+ibtracs:
+  version: "v04r01"
+  # Primary (WP basin) then fallback mirrors, tried in order.
+  # NOTE: NCEI renamed basin files to uppercase (ibtracs.WP.list...); the
+  # 2026-12-30 fetch attempt recorded 404s for the old lowercase names.
+  primary_urls:
+    - "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.WP.list.v04r01.csv"
+  fallback_urls:
+    - "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.ALL.list.v04r01.csv"
+    - "https://noaa-ibtracs-pds.s3.amazonaws.com/v04r01/access/csv/ibtracs.WP.list.v04r01.csv"
+    - "https://www.unidata.ucar.edu/data/ibtracs/v04r01/access/csv/ibtracs.wp.list.v04r01.csv"
+  # 1-minute (USA/ATCF) -> 10-minute sustained wind conversion factor.
+  # 0.88 is the standard 1-min -> 10-min conversion used for the western
+  # North Pacific (Harper et al. 2010; Knapp et al. 2010 use ~0.88-0.92).
+  # 10-min wind [km/h] = USA_WIND [kt] * 1.852 [km/h per kt] * 0.88
+  wind_1min_to_10min_factor: 0.88
+  # Physically-motivated intensity ceiling, applied AFTER conversion.
+  # NEVER clip at 185 km/h (a PAGASA display convention, not physics).
+  intensity_ceiling_kmh: 300.0
+  clip_185_kmh: false
+  # PAGASA public storm categories on 10-minute sustained winds (km/h).
+  # Category = smallest bucket whose upper bound >= wind. STY is > ty.
+  pagasa_thresholds_kmh:
+    td: 60.0    # Tropical Depression:      <=  60
+    ts: 88.0    # Tropical Storm:          61 -  88
+    sts: 117.0  # Severe Tropical Storm:   89 - 117
+    ty: 170.0   # Typhoon:                118 - 170
+                # Severe Typhoon (STY):   >  170
+
+rainfall:
+  accumulation_windows_hours:
+    - 3
+    - 6
+  gsmap_version: "v8"
+
+tracking:
+  # wandb | mlflow | none. Overridable via env TYPHOON_TRACKING_PROVIDER.
+  provider: "none"
+  project: "zero-wrf-typhoon-rain"
+  # Offline-first: never require API keys in CI or local dry-runs.
+  offline: true
+  env_gate: "TYPHOON_TRACKING_ENABLED"

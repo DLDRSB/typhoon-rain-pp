@@ -1,0 +1,173 @@
+{
+  "generated_utc": "2026-12-30T05:51:27Z",
+  "mode": "mock",
+  "mock_inventory": "tests/fixtures/mock_gefsv12_inventory.json",
+  "reforecast": {
+    "kind": "reforecast",
+    "requested_date": "2013-11-06",
+    "status": "ok",
+    "n_messages": 78,
+    "channels": [
+      {
+        "channel": "ugrd_10m",
+        "expected": "UGRD:10 m above ground",
+        "status": "FOUND",
+        "detail": "9 message(s) at level '10 m above ground'; leads(h): [0, 3, 6, 12, 24, 48, 72, 96, 120]"
+      },
+      {
+        "channel": "vgrd_10m",
+        "expected": "VGRD:10 m above ground",
+        "status": "FOUND",
+        "detail": "9 message(s) at level '10 m above ground'; leads(h): [0, 3, 6, 12, 24, 48, 72, 96, 120]"
+      },
+      {
+        "channel": "tmp_2m",
+        "expected": "TMP:2 m above ground",
+        "status": "FOUND",
+        "detail": "9 message(s) at level '2 m above ground'; leads(h): [0, 3, 6, 12, 24, 48, 72, 96, 120]"
+      },
+      {
+        "channel": "ugrd_pres",
+        "expected": "UGRD on pressure levels",
+        "status": "FOUND",
+        "detail": "pressure levels present: 850 mb"
+      },
+      {
+        "channel": "vgrd_pres",
+        "expected": "VGRD on pressure levels",
+        "status": "FOUND",
+        "detail": "pressure levels present: 850 mb"
+      },
+      {
+        "channel": "tmp_pres",
+        "expected": "TMP on pressure levels",
+        "status": "FOUND",
+        "detail": "pressure levels present: 500 mb"
+      },
+      {
+        "channel": "cape_sfc",
+        "expected": "CAPE:surface",
+        "status": "FOUND",
+        "detail": "9 message(s) at level 'surface'; leads(h): [0, 3, 6, 12, 24, 48, 72, 96, 120]"
+      },
+      {
+        "channel": "apcp_sfc",
+        "expected": "APCP:surface (accum precip)",
+        "status": "FOUND",
+        "detail": "15 message(s) at level 'surface'; leads(h): [3, 6, 12, 24, 48, 72, 96, 120]"
+      }
+    ],
+    "flags": [],
+    "grid": {
+      "status": "FOUND",
+      "resolution_deg": 0.5,
+      "evidence": "filename token '0p50'",
+      "detail": "grid appears to be 0.5 degree (from filenames)"
+    },
+    "lead_times": {
+      "status": "FOUND",
+      "observed_leads_hours": [
+        0,
+        3,
+        6,
+        12,
+        24,
+        48,
+        72,
+        96,
+        120
+      ],
+      "inferred_step_hours": 3,
+      "lead_days_max_required": 5,
+      "covers_required_leads": true,
+      "detail": "max observed lead 120h vs required 120h (5 days); inferred step 3h (sample probe: set --lead-hours 0,3,6,...,120 for the full step)"
+    },
+    "apcp_accumulation": {
+      "status": "FOUND",
+      "windows": [
+        [
+          0,
+          3
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          6,
+          12
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          18,
+          24
+        ],
+        [
+          21,
+          24
+        ],
+        [
+          42,
+          48
+        ],
+        [
+          45,
+          48
+        ],
+        [
+          66,
+          72
+        ],
+        [
+          69,
+          72
+        ],
+        [
+          90,
+          96
+        ],
+        [
+          93,
+          96
+        ],
+        [
+          114,
+          120
+        ],
+        [
+          117,
+          120
+        ]
+      ],
+      "reset_interval_hours": 3,
+      "detail": "3-h accumulation windows present alongside 6-h windows: derive 6-h sums from consecutive 3-h windows (e.g. 0-3 + 3-6) or use the native 0-6 window; watch for accumulation resets at window boundaries"
+    },
+    "herbie_attempts": [],
+    "bucket_discovery": {}
+  },
+  "ops": {
+    "status": "not-requested"
+  },
+  "reproducer": [
+    "python -m src.inventory.probe_gefsv12 --config config.yaml --reforecast-date 2013-11-06 --lead-hours 0,24",
+    "python -m src.inventory.probe_gefsv12 --config config.yaml --reforecast-date 2013-11-06 --ops-date <YYYY-MM-DD> --lead-hours 0,24",
+    "# retrospective bucket discovery (read-only; expected s3://noaa-gefs-retrospective/):",
+    "aws s3 ls \"s3://noaa-gefs-retrospective/GEFSv12/reforecast/<YYYY>/<YYYYMMDDHH>/p01/Days:1-10/\" --no-sign-request",
+    "# operational archive discovery (pgrb2ap5 = 0.5 deg):",
+    "aws s3 ls \"s3://noaa-gefs-pds/gefs.<YYYYMMDD>/<HH>/atmos/pgrb2ap5/\" --no-sign-request",
+    "# docs: https://herbie.readthedocs.io (adjust Herbie kwargs to your version)"
+  ],
+  "checklist_summary": {
+    "found": 8,
+    "missing": 0,
+    "ambiguous": 0
+  },
+  "note": "mock inventory snapshot: validates schema-checking logic offline; not evidence about the real archive"
+}

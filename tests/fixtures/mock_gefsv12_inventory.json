@@ -1,0 +1,707 @@
+{
+  "note": "Synthetic GEFSv12 reforecast inventory (gep01, 0p50, 2013-11-06 00 UTC) for offline schema checks and CI; mirrors the real bucket's message naming.",
+  "rows": [
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f000",
+      "grib_message": 1,
+      "search_string": ":UGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 0
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f000",
+      "grib_message": 2,
+      "search_string": ":VGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 0
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f000",
+      "grib_message": 3,
+      "search_string": ":TMP:2 m above ground",
+      "level": "2 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 0
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f000",
+      "grib_message": 4,
+      "search_string": ":UGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 0
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f000",
+      "grib_message": 5,
+      "search_string": ":VGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 0
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f000",
+      "grib_message": 6,
+      "search_string": ":TMP:500 mb",
+      "level": "500 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 0
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f000",
+      "grib_message": 7,
+      "search_string": ":CAPE:surface",
+      "level": "surface",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 0
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f003",
+      "grib_message": 8,
+      "search_string": ":UGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 3
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f003",
+      "grib_message": 9,
+      "search_string": ":VGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 3
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f003",
+      "grib_message": 10,
+      "search_string": ":TMP:2 m above ground",
+      "level": "2 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 3
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f003",
+      "grib_message": 11,
+      "search_string": ":UGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 3
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f003",
+      "grib_message": 12,
+      "search_string": ":VGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 3
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f003",
+      "grib_message": 13,
+      "search_string": ":TMP:500 mb",
+      "level": "500 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 3
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f003",
+      "grib_message": 14,
+      "search_string": ":CAPE:surface",
+      "level": "surface",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 3
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f003",
+      "grib_message": 15,
+      "search_string": ":APCP:surface:0-3 hour acc fcst",
+      "level": "surface",
+      "start_of": 0,
+      "end_of": 3,
+      "lead_time_h": 3
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f006",
+      "grib_message": 16,
+      "search_string": ":UGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 6
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f006",
+      "grib_message": 17,
+      "search_string": ":VGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 6
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f006",
+      "grib_message": 18,
+      "search_string": ":TMP:2 m above ground",
+      "level": "2 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 6
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f006",
+      "grib_message": 19,
+      "search_string": ":UGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 6
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f006",
+      "grib_message": 20,
+      "search_string": ":VGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 6
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f006",
+      "grib_message": 21,
+      "search_string": ":TMP:500 mb",
+      "level": "500 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 6
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f006",
+      "grib_message": 22,
+      "search_string": ":CAPE:surface",
+      "level": "surface",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 6
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f006",
+      "grib_message": 23,
+      "search_string": ":APCP:surface:3-6 hour acc fcst",
+      "level": "surface",
+      "start_of": 3,
+      "end_of": 6,
+      "lead_time_h": 6
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f006",
+      "grib_message": 24,
+      "search_string": ":APCP:surface:0-6 hour acc fcst",
+      "level": "surface",
+      "start_of": 0,
+      "end_of": 6,
+      "lead_time_h": 6
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f012",
+      "grib_message": 25,
+      "search_string": ":UGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 12
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f012",
+      "grib_message": 26,
+      "search_string": ":VGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 12
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f012",
+      "grib_message": 27,
+      "search_string": ":TMP:2 m above ground",
+      "level": "2 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 12
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f012",
+      "grib_message": 28,
+      "search_string": ":UGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 12
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f012",
+      "grib_message": 29,
+      "search_string": ":VGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 12
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f012",
+      "grib_message": 30,
+      "search_string": ":TMP:500 mb",
+      "level": "500 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 12
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f012",
+      "grib_message": 31,
+      "search_string": ":CAPE:surface",
+      "level": "surface",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 12
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f012",
+      "grib_message": 32,
+      "search_string": ":APCP:surface:9-12 hour acc fcst",
+      "level": "surface",
+      "start_of": 9,
+      "end_of": 12,
+      "lead_time_h": 12
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f012",
+      "grib_message": 33,
+      "search_string": ":APCP:surface:6-12 hour acc fcst",
+      "level": "surface",
+      "start_of": 6,
+      "end_of": 12,
+      "lead_time_h": 12
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f024",
+      "grib_message": 34,
+      "search_string": ":UGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 24
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f024",
+      "grib_message": 35,
+      "search_string": ":VGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 24
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f024",
+      "grib_message": 36,
+      "search_string": ":TMP:2 m above ground",
+      "level": "2 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 24
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f024",
+      "grib_message": 37,
+      "search_string": ":UGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 24
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f024",
+      "grib_message": 38,
+      "search_string": ":VGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 24
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f024",
+      "grib_message": 39,
+      "search_string": ":TMP:500 mb",
+      "level": "500 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 24
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f024",
+      "grib_message": 40,
+      "search_string": ":CAPE:surface",
+      "level": "surface",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 24
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f024",
+      "grib_message": 41,
+      "search_string": ":APCP:surface:21-24 hour acc fcst",
+      "level": "surface",
+      "start_of": 21,
+      "end_of": 24,
+      "lead_time_h": 24
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f024",
+      "grib_message": 42,
+      "search_string": ":APCP:surface:18-24 hour acc fcst",
+      "level": "surface",
+      "start_of": 18,
+      "end_of": 24,
+      "lead_time_h": 24
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f048",
+      "grib_message": 43,
+      "search_string": ":UGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 48
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f048",
+      "grib_message": 44,
+      "search_string": ":VGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 48
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f048",
+      "grib_message": 45,
+      "search_string": ":TMP:2 m above ground",
+      "level": "2 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 48
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f048",
+      "grib_message": 46,
+      "search_string": ":UGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 48
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f048",
+      "grib_message": 47,
+      "search_string": ":VGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 48
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f048",
+      "grib_message": 48,
+      "search_string": ":TMP:500 mb",
+      "level": "500 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 48
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f048",
+      "grib_message": 49,
+      "search_string": ":CAPE:surface",
+      "level": "surface",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 48
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f048",
+      "grib_message": 50,
+      "search_string": ":APCP:surface:45-48 hour acc fcst",
+      "level": "surface",
+      "start_of": 45,
+      "end_of": 48,
+      "lead_time_h": 48
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f048",
+      "grib_message": 51,
+      "search_string": ":APCP:surface:42-48 hour acc fcst",
+      "level": "surface",
+      "start_of": 42,
+      "end_of": 48,
+      "lead_time_h": 48
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f072",
+      "grib_message": 52,
+      "search_string": ":UGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 72
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f072",
+      "grib_message": 53,
+      "search_string": ":VGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 72
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f072",
+      "grib_message": 54,
+      "search_string": ":TMP:2 m above ground",
+      "level": "2 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 72
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f072",
+      "grib_message": 55,
+      "search_string": ":UGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 72
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f072",
+      "grib_message": 56,
+      "search_string": ":VGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 72
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f072",
+      "grib_message": 57,
+      "search_string": ":TMP:500 mb",
+      "level": "500 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 72
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f072",
+      "grib_message": 58,
+      "search_string": ":CAPE:surface",
+      "level": "surface",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 72
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f072",
+      "grib_message": 59,
+      "search_string": ":APCP:surface:69-72 hour acc fcst",
+      "level": "surface",
+      "start_of": 69,
+      "end_of": 72,
+      "lead_time_h": 72
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f072",
+      "grib_message": 60,
+      "search_string": ":APCP:surface:66-72 hour acc fcst",
+      "level": "surface",
+      "start_of": 66,
+      "end_of": 72,
+      "lead_time_h": 72
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f096",
+      "grib_message": 61,
+      "search_string": ":UGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 96
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f096",
+      "grib_message": 62,
+      "search_string": ":VGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 96
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f096",
+      "grib_message": 63,
+      "search_string": ":TMP:2 m above ground",
+      "level": "2 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 96
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f096",
+      "grib_message": 64,
+      "search_string": ":UGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 96
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f096",
+      "grib_message": 65,
+      "search_string": ":VGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 96
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f096",
+      "grib_message": 66,
+      "search_string": ":TMP:500 mb",
+      "level": "500 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 96
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f096",
+      "grib_message": 67,
+      "search_string": ":CAPE:surface",
+      "level": "surface",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 96
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f096",
+      "grib_message": 68,
+      "search_string": ":APCP:surface:93-96 hour acc fcst",
+      "level": "surface",
+      "start_of": 93,
+      "end_of": 96,
+      "lead_time_h": 96
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f096",
+      "grib_message": 69,
+      "search_string": ":APCP:surface:90-96 hour acc fcst",
+      "level": "surface",
+      "start_of": 90,
+      "end_of": 96,
+      "lead_time_h": 96
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f120",
+      "grib_message": 70,
+      "search_string": ":UGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 120
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f120",
+      "grib_message": 71,
+      "search_string": ":VGRD:10 m above ground",
+      "level": "10 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 120
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f120",
+      "grib_message": 72,
+      "search_string": ":TMP:2 m above ground",
+      "level": "2 m above ground",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 120
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f120",
+      "grib_message": 73,
+      "search_string": ":UGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 120
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f120",
+      "grib_message": 74,
+      "search_string": ":VGRD:850 mb",
+      "level": "850 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 120
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f120",
+      "grib_message": 75,
+      "search_string": ":TMP:500 mb",
+      "level": "500 mb",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 120
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f120",
+      "grib_message": 76,
+      "search_string": ":CAPE:surface",
+      "level": "surface",
+      "start_of": "",
+      "end_of": "",
+      "lead_time_h": 120
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f120",
+      "grib_message": 77,
+      "search_string": ":APCP:surface:117-120 hour acc fcst",
+      "level": "surface",
+      "start_of": 117,
+      "end_of": 120,
+      "lead_time_h": 120
+    },
+    {
+      "filename": "gefs.20131106/00/gep01.t00z.pgrb2a.0p50.f120",
+      "grib_message": 78,
+      "search_string": ":APCP:surface:114-120 hour acc fcst",
+      "level": "surface",
+      "start_of": 114,
+      "end_of": 120,
+      "lead_time_h": 120
+    }
+  ]
+}

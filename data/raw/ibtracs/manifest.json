@@ -1,0 +1,21 @@
+{
+  "dataset": "ibtracs_v04r01",
+  "ibtracs_version": "v04r01",
+  "status": "ok",
+  "fetched_utc": "2026-12-30T05:34:25Z",
+  "files": [
+    {
+      "filename": "ibtracs.WP.list.v04r01.csv",
+      "source_url": "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.WP.list.v04r01.csv",
+      "role": "primary",
+      "http_status": 200,
+      "bytes": 114745451,
+      "sha256": "39ab172fed56358977e8c41dcdaf15496a1941efb6c41c11064ecae9a8841571",
+      "fetch_mode": "primary",
+      "notes": []
+    }
+  ],
+  "availability_notes": [
+    "https://www.ncei.noaa.gov/data/international-best-track-archive-for-climate-stewardship-ibtracs/v04r01/access/csv/ibtracs.WP.list.v04r01.csv [primary]: ok (114745451 bytes)"
+  ]
+}

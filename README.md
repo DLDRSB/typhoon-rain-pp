@@ -1,0 +1,111 @@
+# Zero-WRF Typhoon Rainfall Post-Processing — Week 1
+
+Research repository for typhoon rainfall post-processing over the full
+Philippine domain (**4–22°N, 115–130°E**, `anchor_filter: null` — deliberately
+no Eastern Visayas or other sub-region anchor), built on:
+
+- **NOAA GEFSv12** reforecasts (2000–2019) + operational archive (2021+),
+- **GSMaP v8** precipitation,
+- **IBTrACS v04r01** best tracks.
+
+Week 1 scope: lock the repo, build the fixed year-blocked splits, and verify
+inventory/alignment metadata. **No bulk multi-storm GRIB2/Zarr downloads.**
+
+## Layout
+
+```
+config.yaml                     # single source of truth (loaded by every script)
+src/common/config.py            # config loader (PyYAML or built-in mini-parser) + guards
+src/common/tracking.py          # offline-safe W&B/MLflow wrapper (never raises)
+src/splits/fetch_ibtracs.py     # IBTrACS fetch: mirrors, cache, atomic writes, manifest
+src/splits/build_ibtracs_splits.py  # domain filter, wind conversion, PAGASA, split CSVs
+src/inventory/probe_gefsv12.py  # GEFSv12 inventory probe (Herbie + direct-S3 fallback)
+src/inventory/verify_gsmap.py   # GSMaP timestamp/crop/aggregation verification
+data/raw/ibtracs/               # raw download (gitignored; manifest/checksums committed)
+data/splits/                    # train/val/test/ops CSVs + splits_summary.json
+reports/week1_inventory/        # GEFSv12 + GSMaP reports (committed)
+tests/                          # offline pytest suite (47 tests, no network)
+```
+
+## Quickstart
+
+```bash
+# 1. Fetch IBTrACS (WP preferred, mirrors as fallback; cached by checksum)
+python -m src.splits.fetch_ibtracs --config config.yaml
+
+# 2. Build the year-blocked splits
+python -m src.splits.build_ibtracs_splits --config config.yaml \
+    --input-csv data/raw/ibtracs/ibtracs.WP.list.v04r01.csv
+
+# 3. Re-validate existing splits without writing
+python -m src.splits.build_ibtracs_splits --config config.yaml --validate-only
+
+# 4. GEFSv12 inventory probe (idx metadata only, no bulk GRIB)
+python -m src.inventory.probe_gefsv12 --config config.yaml \
+    --reforecast-date 2013-11-06 --ops-date 2025-09-01
+# offline/CI variant:
+python -m src.inventory.probe_gefsv12 --config config.yaml \
+    --mock-inventory tests/fixtures/mock_gefsv12_inventory.json
+
+# 5. GSMaP alignment verification (synthetic, offline)
+python -m src.inventory.verify_gsmap --config config.yaml --synthetic-check
+
+# 6. Tests
+python -m pytest
+```
+
+Use the conda interpreter if `python` is not on PATH
+(e.g. `C:\Users\Rhyme\miniconda3\python.exe`).
+
+## Key conventions (see `config.yaml`)
+
+- **Wind conversion**: 10-min wind [km/h] = `USA_WIND` [kt] × 1.852 × **0.88**
+  (1-min → 10-min factor for the western North Pacific, Harper et al. 2010).
+- **Intensity ceiling**: values ≥ **300 km/h** are capped at 300.0.
+  Clipping at 185 km/h is **forbidden** (`clip_185_kmh: false`; the loader
+  raises if flipped, and `apply_intensity_ceiling(..., clip_185=True)` raises).
+- **PAGASA categories** (10-min winds): TD ≤ 60, TS 61–88, STS 89–117,
+  TY 118–170, STY > 170 km/h.
+- **Splits** (fixed, by storm season): train 2000–2015, val 2016–2017,
+  test 2018–2019, ops 2021–2026 (00 UTC cycles; nothing before the GEFSv11
+  cutoff 2020-09-23 may appear in ops). Season 2020 is intentionally unassigned.
+- **Tracking**: `tracking.provider` (wandb | mlflow | none), env-gated via
+  `TYPHOON_TRACKING_PROVIDER` / `TYPHOON_TRACKING_ENABLED`; W&B defaults to
+  offline mode, MLflow to a local `mlruns/` store. Missing packages or
+  credentials degrade to a no-op run — never an error.
+
+## Verification status (2026-12-30)
+
+### Verified locally (this machine, network available)
+
+- **pytest**: 47/47 passed (`python -m pytest`, fully offline).
+- **IBTrACS fetch**: `ibtracs.WP.list.v04r01.csv`, 114,745,451 bytes,
+  SHA-256 `39ab172f…841571` from the NCEI primary URL, manifest + checksums
+  written atomically. Note: NCEI renamed basin files to uppercase
+  (`ibtracs.wp.list…` → 404; `ibtracs.WP.list…` → 200).
+- **Splits built from real data** — see `reports/week1_signoff.md` for the
+  per-split PAGASA counts; all three hard checks pass.
+- **GEFSv12 inventory (live)**: `reports/week1_inventory/gefsv12_inventory.md`
+  — reforecast 2013-11-06 & ops 2025-09-01 00 UTC probed; 15/16 channel checks
+  FOUND, 1 AMBIGUOUS (ops CAPE naming), see sign-off.
+- **GSMaP synthetic check**: `reports/week1_inventory/gsmap_alignment.md`.
+
+### Blocked / caveats
+
+- **Herbie**: `herbie 2026.11.0` `gefs_reforecast` template raises an upstream
+  `AttributeError: 'Herbie' object has no attribute 'variable_level'`
+  (recorded verbatim in the report). The probe falls back to reading the NOAA
+  buckets directly over HTTPS (LIST + `.grib2.idx` text only — no bulk GRIB).
+- **Reforecast grid resolution**: bucket filenames carry no grid token
+  (AMBIGUOUS in the report; NOAA documents the reforecast grid as 0.5°) —
+  confirm with a single-GRIB `wgrib2` read before bulk ingestion.
+- **GSMaP real granules**: not downloaded (out of Week 1 scope); the
+  timestamp/crop/aggregation logic is verified on the synthetic suite.
+  Run `python -m src.inventory.verify_gsmap --config config.yaml --manifest-or-dir <dir>`
+  on the target machine once a sample day exists.
+
+## Reports
+
+- `reports/week1_signoff.md` — Week 1 sign-off: fetch status, per-split counts,
+  inventory mismatches, and next commands.
+- `reports/week1_inventory/` — probe outputs (live + mock + GSMaP).

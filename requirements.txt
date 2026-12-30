@@ -1,0 +1,10 @@
+# Week 1 requirements. The splits/ tooling is stdlib-only; the extras below
+# are conveniences or target-machine needs. Everything degrades gracefully.
+pytest>=7
+pyyaml>=6          # config parsing (falls back to src/common mini-parser if absent)
+herbie-data>=2024  # GEFSv12 inventory probing via Herbie.inventory() (idx files only)
+pandas             # herbie dependency; also normalizes Herbie inventory frames
+
+# Optional experiment-tracking providers (never required; env-gated):
+# wandb
+# mlflow
